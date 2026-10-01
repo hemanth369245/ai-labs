@@ -1,0 +1,10 @@
+# Local cluster for Phase 2 (MLOps). 1 control plane + 1 worker fits an M4 Air.
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+name: ai-labs
+nodes:
+  - role: control-plane
+    extraPortMappings:          # reach in-cluster ingress on localhost:8080
+      - containerPort: 30080
+        hostPort: 8080
+  - role: worker

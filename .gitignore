@@ -1,0 +1,19 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.pytest_cache/
+.ruff_cache/
+# Secrets
+.env
+# Data & model artifacts (keep them out of git; use DVC later)
+**/data/*
+!**/data/.gitkeep
+*.pt
+*.pth
+*.safetensors
+*.onnx
+mlruns/
+# macOS
+.DS_Store
