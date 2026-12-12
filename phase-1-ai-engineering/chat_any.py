@@ -25,12 +25,13 @@ def ask_claude(prompt):
     text = "".join(b.text for b in response.content if b.type == "text")
     return text, response.usage.output_tokens
 
-provider = sys.argv[1] if len(sys.argv) > 1 else "ollama"   
+ 
+if __name__ == "__main__":
+    provider = sys.argv[1] if len(sys.argv) > 1 else "ollama"  
+    if provider == "claude":
+        reply, tokens = ask_claude(PROMPT)
+    else:
+        reply, tokens = ask_ollama(PROMPT)
 
-if provider == "claude":
-    reply, tokens = ask_claude(PROMPT)
-else:
-    reply, tokens = ask_ollama(PROMPT)
-
-print(f"[{provider}] {reply}")
-print("output tokens:", tokens)
+    print(f"[{provider}] {reply}")
+    print("output tokens:", tokens)
